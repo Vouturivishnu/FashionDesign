@@ -1,0 +1,20 @@
+name: API Testing
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/api-testing.yml', 'backend/public/index.php']
+  workflow_dispatch:
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify PHP/SQL & VTON API route definitions
+        run: |
+          for route in "/api/status" "/api/auth/signup" "/api/auth/login" "/api/designs" "/api/tailors" "/api/orders" "/api/tailor/auth/signup" "/api/tailor/auth/login" "/api/tailor/orders"; do
+            grep -q "$route" backend/public/index.php
+          done
+          grep -q "/api/delete-image" backend/run_fashn_vton.py
+          echo "API Testing checks passed."
