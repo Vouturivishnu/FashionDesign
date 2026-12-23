@@ -3,8 +3,9 @@ name: 3D Fashion QA Automation
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
+    paths:
+      - 'test_cases/**'
+      - '.github/workflows/3d-fashion-qa.yml'
   workflow_dispatch:
 
 jobs:
