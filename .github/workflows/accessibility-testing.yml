@@ -1,4 +1,4 @@
-name: Accessibility Testing
+name: ARIA Labels & Markup Review
 
 on:
   push:
