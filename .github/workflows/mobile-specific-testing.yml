@@ -1,4 +1,4 @@
-name: Mobile-Specific Testing
+name: Android Screens & Appium Prep
 
 on:
   push:
