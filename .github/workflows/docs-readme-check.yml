@@ -1,0 +1,19 @@
+name: Documentation & README Audit
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/docs-readme-check.yml', '**/README.md']
+  workflow_dispatch:
+
+jobs:
+  docs-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure every module has a README guide
+        run: |
+          for r in README.md backend/README.md android_frontend/README.md selenium_tests/README.md appium_tests/README.md load_tests/README.md test_cases/README.md; do
+            test -s "$r"
+          done
+          echo "All module README guides verified."
