@@ -3,8 +3,9 @@ name: Selenium 3D Fashion Web
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
+    paths:
+      - 'selenium_tests/**'
+      - '.github/workflows/selenium-3d-fashion-web.yml'
   workflow_dispatch:
 
 jobs:
