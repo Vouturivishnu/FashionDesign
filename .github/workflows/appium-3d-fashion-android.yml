@@ -1,0 +1,33 @@
+name: Appium 3D Fashion Android
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  appium-android-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate Appium Node.js Android suite
+        run: |
+          node --check appium_tests/config.js
+          node --check appium_tests/tests/runAllAppiumTests.js
+          test -f appium_tests/reports/3D_Fashion_Appium_Android_Report.xlsx
+          echo "Appium Android E2E suite validated."
+
+      - name: Upload Appium Android Excel Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: appium-3d-fashion-android-report
+          path: appium_tests/reports/3D_Fashion_Appium_Android_Report.xlsx
