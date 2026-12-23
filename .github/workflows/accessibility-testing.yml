@@ -1,0 +1,22 @@
+name: Accessibility Testing
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/accessibility-testing.yml']
+  workflow_dispatch:
+
+jobs:
+  accessibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify lang, labels, titles & ARIA attributes
+        run: |
+          grep -q 'lang="en"' web_frontend/index.html
+          grep -q 'lang="en"' web_frontend/tailor.html
+          grep -q 'aria-label=' web_frontend/index.html
+          grep -q 'for=' web_frontend/index.html
+          grep -q '<title>' web_frontend/index.html
+          grep -q '<title>' web_frontend/tailor.html
+          echo "Accessibility Testing checks passed."
