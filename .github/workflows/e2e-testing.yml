@@ -1,4 +1,4 @@
-name: End-to-End Testing
+name: Excel Reports & Shot Bundle
 
 on:
   push:
