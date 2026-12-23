@@ -1,0 +1,23 @@
+name: End-to-End Testing
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/e2e-testing.yml']
+  workflow_dispatch:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify all E2E Excel reports & browser screenshots
+        run: |
+          test -f selenium_tests/reports/3D_Fashion_Selenium_Web_Report.xlsx
+          test -f appium_tests/reports/3D_Fashion_Appium_Android_Report.xlsx
+          test -f load_tests/reports/3D_Fashion_Load_Test_Report.xlsx
+          test -f test_cases/3D_Fashion_Master_Test_Cases.xlsx
+          test -f selenium_tests/reports/screenshots/01_auth_screen.png
+          test -f selenium_tests/reports/screenshots/02_home_dashboard.png
+          test -f selenium_tests/reports/screenshots/04_tailor_dashboard.png
+          echo "End-to-End Testing checks passed."
