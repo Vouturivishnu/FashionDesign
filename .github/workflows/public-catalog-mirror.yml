@@ -1,0 +1,19 @@
+name: Public Catalog Asset Mirror
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/public-catalog-mirror.yml', 'web_frontend/public/garment_*']
+  workflow_dispatch:
+
+jobs:
+  mirror-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm garment images mirrored in web_frontend/public
+        run: |
+          for g in garment_polo.jpg garment_navy_polo.jpg garment_shirt.jpg garment_hoodie.jpg garment_jacket.jpg garment_dress.jpg garment_skirt.jpg garment_trousers.jpg; do
+            test -s "web_frontend/public/$g"
+          done
+          echo "Public garment catalog mirror verified."
