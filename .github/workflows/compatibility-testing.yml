@@ -1,4 +1,4 @@
-name: Compatibility Testing
+name: Cross-Platform Config Gate
 
 on:
   push:
