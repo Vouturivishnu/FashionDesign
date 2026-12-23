@@ -1,4 +1,4 @@
-name: Functional Testing
+name: Core User & Tailor Flows
 
 on:
   push:
