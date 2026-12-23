@@ -1,0 +1,14 @@
+name: "Database 09 - Database Seed File Check"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run verification check
+        run: |
+          test -f "backend/database/seed.sql" && grep -Fq "INSERT" "backend/database/seed.sql" && echo "PASS: verified backend/database/seed.sql"

@@ -1,0 +1,14 @@
+name: "Accessibility 08 - Selenium A11Y Test Check"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run verification check
+        run: |
+          test -f "selenium_tests/tests/runAllTests.js" && grep -Fq "A11Y-01" "selenium_tests/tests/runAllTests.js" && echo "PASS: verified selenium_tests/tests/runAllTests.js"

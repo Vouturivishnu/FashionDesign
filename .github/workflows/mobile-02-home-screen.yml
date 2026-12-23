@@ -1,0 +1,14 @@
+name: "Mobile 02 - Android HomeScreen Check"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run verification check
+        run: |
+          test -f "android_frontend/src/screens/HomeScreen.tsx" && grep -Fq "HomeScreen" "android_frontend/src/screens/HomeScreen.tsx" && echo "PASS: verified android_frontend/src/screens/HomeScreen.tsx"

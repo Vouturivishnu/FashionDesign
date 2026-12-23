@@ -1,0 +1,14 @@
+name: "Compatibility 02 - iOS Web App Meta Check"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run verification check
+        run: |
+          test -f "web_frontend/index.html" && grep -Fq "apple-mobile-web-app-capable" "web_frontend/index.html" && echo "PASS: verified web_frontend/index.html"

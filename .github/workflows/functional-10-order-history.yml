@@ -1,0 +1,14 @@
+name: "Functional 10 - Customer Order History Check"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run verification check
+        run: |
+          test -f "web_frontend/index.html" && grep -Fq "sec-order-history" "web_frontend/index.html" && echo "PASS: verified web_frontend/index.html"

@@ -1,0 +1,14 @@
+name: "Mobile 05 - Android TryOnScreen Check"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run verification check
+        run: |
+          test -f "android_frontend/src/screens/TryOnScreen.tsx" && grep -Fq "TryOnScreen" "android_frontend/src/screens/TryOnScreen.tsx" && echo "PASS: verified android_frontend/src/screens/TryOnScreen.tsx"

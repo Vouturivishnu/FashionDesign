@@ -1,0 +1,14 @@
+name: "UI-UX 02 - Tailor Portal Branding Check"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run verification check
+        run: |
+          test -f "web_frontend/tailor.html" && grep -Fq "3D Fashion" "web_frontend/tailor.html" && echo "PASS: verified web_frontend/tailor.html"

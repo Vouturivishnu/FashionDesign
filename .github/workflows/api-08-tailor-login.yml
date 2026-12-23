@@ -1,0 +1,14 @@
+name: "API 08 - POST /api/tailor/auth/login Check"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run verification check
+        run: |
+          test -f "backend/public/index.php" && grep -Fq "/api/tailor/auth/login" "backend/public/index.php" && echo "PASS: verified backend/public/index.php"

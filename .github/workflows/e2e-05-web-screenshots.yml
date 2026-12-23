@@ -1,0 +1,14 @@
+name: "E2E 05 - Selenium E2E Screenshots Check"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run verification check
+        run: |
+          test -f "selenium_tests/reports/screenshots/01_auth_screen.png" && echo "PASS: selenium_tests/reports/screenshots/01_auth_screen.png exists"

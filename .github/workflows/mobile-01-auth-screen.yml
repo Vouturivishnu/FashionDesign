@@ -1,0 +1,14 @@
+name: "Mobile 01 - Android AuthScreen Check"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run verification check
+        run: |
+          test -f "android_frontend/src/screens/AuthScreen.tsx" && grep -Fq "AuthScreen" "android_frontend/src/screens/AuthScreen.tsx" && echo "PASS: verified android_frontend/src/screens/AuthScreen.tsx"

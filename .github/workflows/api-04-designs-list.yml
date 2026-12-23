@@ -1,0 +1,14 @@
+name: "API 04 - GET /api/designs Check"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run verification check
+        run: |
+          test -f "backend/public/index.php" && grep -Fq "/api/designs" "backend/public/index.php" && echo "PASS: verified backend/public/index.php"

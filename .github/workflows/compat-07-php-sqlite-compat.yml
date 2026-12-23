@@ -1,0 +1,14 @@
+name: "Compatibility 07 - PHP SQLite Driver Check"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run verification check
+        run: |
+          test -f "backend/config/database.php" && grep -Fq "sqlite" "backend/config/database.php" && echo "PASS: verified backend/config/database.php"

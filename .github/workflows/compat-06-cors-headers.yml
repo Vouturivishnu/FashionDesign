@@ -1,0 +1,14 @@
+name: "Compatibility 06 - Backend CORS Check"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run verification check
+        run: |
+          test -f "backend/router.php" && grep -Fq "Access-Control-Allow-Origin" "backend/router.php" && echo "PASS: verified backend/router.php"

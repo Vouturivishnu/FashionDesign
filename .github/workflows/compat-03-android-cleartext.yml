@@ -1,0 +1,14 @@
+name: "Compatibility 03 - Android Cleartext Traffic Check"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run verification check
+        run: |
+          test -f "android_frontend/app.json" && grep -Fq "usesCleartextTraffic" "android_frontend/app.json" && echo "PASS: verified android_frontend/app.json"

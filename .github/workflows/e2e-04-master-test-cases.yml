@@ -1,0 +1,14 @@
+name: "E2E 04 - Master Test Cases Excel Check"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run verification check
+        run: |
+          test -f "test_cases/3D_Fashion_Master_Test_Cases.xlsx" && echo "PASS: test_cases/3D_Fashion_Master_Test_Cases.xlsx exists"

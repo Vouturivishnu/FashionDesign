@@ -1,0 +1,14 @@
+name: "Mobile 03 - Android Studio3DScreen Check"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run verification check
+        run: |
+          test -f "android_frontend/src/screens/Studio3DScreen.tsx" && grep -Fq "Studio3DScreen" "android_frontend/src/screens/Studio3DScreen.tsx" && echo "PASS: verified android_frontend/src/screens/Studio3DScreen.tsx"

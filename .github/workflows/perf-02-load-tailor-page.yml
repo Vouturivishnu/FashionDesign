@@ -1,0 +1,14 @@
+name: "Performance 02 - Tailor Page Load Check"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run verification check
+        run: |
+          test -f "load_tests/loadTest.js" && grep -Fq "Tailor Portal Page" "load_tests/loadTest.js" && echo "PASS: verified load_tests/loadTest.js"

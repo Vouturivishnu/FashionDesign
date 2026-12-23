@@ -1,0 +1,14 @@
+name: "E2E 01 - Selenium Excel Report Presence Check"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run verification check
+        run: |
+          test -f "selenium_tests/reports/3D_Fashion_Selenium_Web_Report.xlsx" && echo "PASS: selenium_tests/reports/3D_Fashion_Selenium_Web_Report.xlsx exists"

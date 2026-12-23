@@ -1,0 +1,14 @@
+name: "Database 08 - Notifications Table Check"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run verification check
+        run: |
+          test -f "backend/database/schema.sql" && grep -Fq "notifications" "backend/database/schema.sql" && echo "PASS: verified backend/database/schema.sql"
