@@ -1,0 +1,20 @@
+FashionDesign/
+└── qa/
+    ├── appium-android/          # Separate Node.js project (Android E2E + 11 categories)
+    │   ├── package.json
+    │   ├── src/
+    │   │   ├── reporter.js      # ExcelJS workbook generator
+    │   │   └── e2e.test.js      # Full Android flow + 11-category matrix
+    │   └── reports/
+    ├── selenium-web/            # Separate Node.js project (Web E2E + 11 categories)
+    │   ├── package.json
+    │   ├── src/
+    │   │   ├── reporter.js      # ExcelJS workbook generator
+    │   │   └── e2e.test.js      # Full Web E2E flow + 11-category matrix
+    │   └── reports/
+    └── load-test/               # Separate Node.js project (Load + Excel summary)
+        ├── package.json
+        ├── src/
+        │   ├── load-runner.js   # Concurrent HTTP load test
+        │   └── report.js        # ExcelJS latency/error workbook
+        └── reports/
