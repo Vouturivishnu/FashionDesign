@@ -1,0 +1,19 @@
+name: Garment Catalog Verification
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/garment-catalog-check.yml', 'backend/vton_catalog/**']
+  workflow_dispatch:
+
+jobs:
+  catalog-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm realistic studio catalog garments exist
+        run: |
+          for g in garment_polo.jpg garment_navy_polo.jpg garment_shirt.jpg garment_hoodie.jpg garment_jacket.jpg garment_dress.jpg garment_skirt.jpg garment_trousers.jpg garment_varsity_jacket.jpg; do
+            test -s "backend/vton_catalog/$g"
+          done
+          echo "Catalog garment images verified."
