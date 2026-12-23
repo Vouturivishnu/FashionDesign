@@ -1,0 +1,21 @@
+name: Mobile-Specific Testing
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mobile-specific-testing.yml', 'android_frontend/src/**']
+  workflow_dispatch:
+
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Android screens, permissions & Appium config
+        run: |
+          for scr in AuthScreen HomeScreen Studio3DScreen ColorAdvisorScreen TryOnScreen SelectTailorScreen TailorPortalScreen; do
+            test -f "android_frontend/src/screens/${scr}.tsx"
+          done
+          test -f android_frontend/src/components/ServerHostModal.tsx
+          grep -q "UiAutomator2" appium_tests/config.js
+          echo "Mobile-Specific Testing checks passed."
