@@ -1,0 +1,19 @@
+name: INR Pricing Service Check
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/inr-pricing-check.yml', 'android_frontend/src/services/pricing.ts']
+  workflow_dispatch:
+
+jobs:
+  pricing-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm INR pricing helper & API client exist
+        run: |
+          test -s android_frontend/src/services/pricing.ts
+          test -s android_frontend/src/services/api.ts
+          test -s web_frontend/src/api/client.js
+          echo "Pricing & API clients verified."
