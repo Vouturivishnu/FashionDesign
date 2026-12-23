@@ -1,0 +1,64 @@
+name: Selenium Web E2E Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  selenium-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo, pdo_sqlite, sqlite3, mbstring
+
+      - name: Install web_frontend dependencies
+        working-directory: web_frontend
+        run: npm ci || npm install
+
+      - name: Install selenium_tests dependencies
+        working-directory: selenium_tests
+        run: npm ci || npm install
+
+      - name: Start PHP/SQL backend and Vite web server
+        run: |
+          nohup php -S 127.0.0.1:8765 -t backend backend/router.php > php.log 2>&1 &
+          nohup npx --prefix web_frontend vite --host 127.0.0.1 --port 8000 > vite.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:8000/ >/dev/null && curl -sf http://127.0.0.1:8765/api/status >/dev/null; then
+              echo "Servers are ready!"
+              break
+            fi
+            sleep 1
+          done
+
+      - name: Run Selenium E2E tests (headless Chrome)
+        working-directory: selenium_tests
+        env:
+          HEADLESS: 'true'
+          WEB_URL: http://127.0.0.1:8000
+          TAILOR_URL: http://127.0.0.1:8000/tailor.html
+          API_URL: http://127.0.0.1:8765
+          VTON_URL: http://127.0.0.1:8766
+        run: npm test
+        continue-on-error: true
+
+      - name: Upload Selenium Excel Report & Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-web-report
+          path: selenium_tests/reports/
