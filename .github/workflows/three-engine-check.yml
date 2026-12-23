@@ -1,0 +1,21 @@
+name: Three.js Engine Syntax
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/three-engine-check.yml', 'three-engine.js']
+  workflow_dispatch:
+
+jobs:
+  three-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check root Three.js engine file
+        run: |
+          test -s three-engine.js
+          grep -q "THREE" three-engine.js
+          echo "Three.js engine check passed."
