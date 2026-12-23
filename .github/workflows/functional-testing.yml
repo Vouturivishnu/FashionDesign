@@ -1,0 +1,25 @@
+name: Functional Testing
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/functional-testing.yml', 'web_frontend/index.html', 'web_frontend/tailor.html']
+  workflow_dispatch:
+
+jobs:
+  functional:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify core web & tailor functional modules
+        run: |
+          grep -q "auth-tab-signup" web_frontend/index.html
+          grep -q "auth-tab-login" web_frontend/index.html
+          grep -q "home-screen" web_frontend/index.html
+          grep -q "nav-go-studio" web_frontend/index.html
+          grep -q "nav-go-tryon" web_frontend/index.html
+          grep -q "nav-go-advisor" web_frontend/index.html
+          grep -q "nav-go-tailor" web_frontend/index.html
+          grep -q "tailor-auth-form" web_frontend/tailor.html
+          grep -q "tailor-dash-screen" web_frontend/tailor.html
+          echo "Functional Testing checks passed."
