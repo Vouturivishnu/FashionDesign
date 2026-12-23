@@ -2,6 +2,10 @@
 node_modules/
 android_frontend/node_modules/
 web_frontend/node_modules/
+selenium_tests/node_modules/
+appium_tests/node_modules/
+load_tests/node_modules/
+test_cases/node_modules/
 
 # Build outputs
 dist/

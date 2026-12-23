@@ -1,0 +1,14 @@
+{
+  "name": "3d-fashion-appium-tests",
+  "version": "1.0.0",
+  "description": "End-to-End Appium (WebdriverIO) test suite in Node.js for the 3D Fashion Android Mobile Application with Excel (.xlsx) analysis reporting.",
+  "main": "tests/runAllAppiumTests.js",
+  "scripts": {
+    "test": "node tests/runAllAppiumTests.js",
+    "test:report-only": "node tests/runAllAppiumTests.js --report-only"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "webdriverio": "^9.7.0"
+  }
+}

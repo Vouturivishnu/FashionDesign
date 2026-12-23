@@ -1,0 +1,14 @@
+{
+  "name": "3d-fashion-selenium-tests",
+  "version": "1.0.0",
+  "description": "End-to-End Selenium WebDriver test suite in Node.js for the 3D Fashion Web Application with Excel (.xlsx) analysis reporting.",
+  "main": "tests/runAllTests.js",
+  "scripts": {
+    "test": "node tests/runAllTests.js",
+    "test:headless": "HEADLESS=true node tests/runAllTests.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "selenium-webdriver": "^4.27.0"
+  }
+}

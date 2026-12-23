@@ -1,0 +1,12 @@
+{
+  "name": "3d-fashion-test-cases",
+  "version": "1.0.0",
+  "description": "Master QA Test Cases generator covering all 11 testing categories for 3D Fashion (Web, Android, API & Database).",
+  "main": "generateMasterTestCases.js",
+  "scripts": {
+    "generate": "node generateMasterTestCases.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  }
+}

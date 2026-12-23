@@ -1,0 +1,12 @@
+{
+  "name": "3d-fashion-load-tests",
+  "version": "1.0.0",
+  "description": "Node.js HTTP/API Load & Performance Test Suite for 3D Fashion with Excel (.xlsx) analysis reporting.",
+  "main": "loadTest.js",
+  "scripts": {
+    "test": "node loadTest.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  }
+}
