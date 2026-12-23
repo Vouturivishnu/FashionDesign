@@ -1,0 +1,20 @@
+name: Tailor Portal Service Audit
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tailor-service-check.yml', 'web_frontend/src/tailor/**']
+  workflow_dispatch:
+
+jobs:
+  tailor-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Tailor workshop JS modules
+        run: |
+          test -s web_frontend/src/tailor/tailorApp.js
+          test -s web_frontend/src/tailor/tailorService.js
+          test -s web_frontend/src/tailor/tailor.css
+          test -s web_frontend/tailor.html
+          echo "Tailor portal modules verified."
