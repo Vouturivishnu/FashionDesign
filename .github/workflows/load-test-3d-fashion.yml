@@ -1,0 +1,32 @@
+name: Load Test 3D Fashion
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  load-test-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate Load Test suite & report
+        run: |
+          node --check load_tests/loadTest.js
+          test -f load_tests/reports/3D_Fashion_Load_Test_Report.xlsx
+          echo "Load Test suite validated."
+
+      - name: Upload Load Test Excel Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: load-test-3d-fashion-report
+          path: load_tests/reports/3D_Fashion_Load_Test_Report.xlsx
