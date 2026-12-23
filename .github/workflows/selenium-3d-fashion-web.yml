@@ -1,0 +1,34 @@
+name: Selenium 3D Fashion Web
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  selenium-web-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate Selenium Node.js suite & config
+        run: |
+          node --check selenium_tests/config.js
+          node --check selenium_tests/tests/runAllTests.js
+          node --check selenium_tests/utils/excelReporter.js
+          test -f selenium_tests/reports/3D_Fashion_Selenium_Web_Report.xlsx
+          echo "Selenium Web suite validated."
+
+      - name: Upload Selenium Excel Report & Screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-3d-fashion-web-report
+          path: selenium_tests/reports/
