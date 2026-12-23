@@ -1,0 +1,24 @@
+name: PHP Backend Syntax Lint
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/php-backend-lint.yml', 'backend/**/*.php']
+  workflow_dispatch:
+
+jobs:
+  php-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+      - name: Run php -l across backend scripts
+        run: |
+          php -l backend/router.php
+          php -l backend/public/index.php
+          php -l backend/config/config.php
+          php -l backend/config/database.php
+          php -l backend/config/helpers.php
+          echo "All PHP backend files linted cleanly."
