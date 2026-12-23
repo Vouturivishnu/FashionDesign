@@ -1,0 +1,22 @@
+name: Web Package Manifests
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/web-manifests-check.yml', 'web_frontend/package.json']
+  workflow_dispatch:
+
+jobs:
+  manifests-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Parse-check web and QA package.json files
+        run: |
+          for f in package.json web_frontend/package.json selenium_tests/package.json appium_tests/package.json load_tests/package.json test_cases/package.json; do
+            node -e "JSON.parse(require('fs').readFileSync('$f','utf8'));"
+          done
+          echo "All package.json manifests valid."
