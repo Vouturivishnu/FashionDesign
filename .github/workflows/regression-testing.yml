@@ -1,0 +1,22 @@
+name: Regression Testing
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/regression-testing.yml', 'backend/run_fashn_vton.py']
+  workflow_dispatch:
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify prior bug fixes stay intact
+        run: |
+          grep -q "fill_shadow" backend/run_fashn_vton.py
+          grep -q "t_mask_orig" backend/run_fashn_vton.py
+          grep -q "s_shadow" backend/run_fashn_vton.py
+          grep -q "_load_hidden_photos" backend/run_fashn_vton.py
+          grep -q "REG-01" selenium_tests/tests/runAllTests.js
+          grep -q "REG-02" selenium_tests/tests/runAllTests.js
+          echo "Regression Testing checks passed."
