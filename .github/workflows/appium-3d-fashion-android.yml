@@ -3,8 +3,9 @@ name: Appium 3D Fashion Android
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
+    paths:
+      - 'appium_tests/**'
+      - '.github/workflows/appium-3d-fashion-android.yml'
   workflow_dispatch:
 
 jobs:
