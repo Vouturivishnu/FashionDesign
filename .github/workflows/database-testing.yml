@@ -1,0 +1,20 @@
+name: Database Testing
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/database-testing.yml', 'backend/database/**']
+  workflow_dispatch:
+
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify all 8 database tables in schema.sql
+        run: |
+          for tbl in users tailor_accounts tailors designs orders vton_items color_analyses notifications; do
+            grep -q "$tbl" backend/database/schema.sql
+          done
+          test -f backend/database/seed.sql
+          echo "Database Testing checks passed."
