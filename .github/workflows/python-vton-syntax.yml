@@ -1,0 +1,21 @@
+name: Python VTON Syntax Check
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/python-vton-syntax.yml', 'backend/*.py']
+  workflow_dispatch:
+
+jobs:
+  py-compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile-check FASHN VTON launcher and warper
+        run: |
+          python -m py_compile backend/run_fashn_vton.py
+          python -m py_compile backend/vton_warper.py
+          echo "Python VTON scripts compiled cleanly."
