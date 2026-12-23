@@ -1,0 +1,19 @@
+name: 3D Assets & GLB Integrity
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/assets-glb-check.yml', 'web_frontend/public/*.glb']
+  workflow_dispatch:
+
+jobs:
+  glb-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check 3D model and corset GLB assets
+        run: |
+          test -s web_frontend/public/model.glb
+          test -s web_frontend/public/corset.glb
+          test -s web_frontend/public/fabric_normal.png
+          echo "3D GLB & normal map assets verified."
