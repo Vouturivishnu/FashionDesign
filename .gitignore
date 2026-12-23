@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+android_frontend/node_modules/
+web_frontend/node_modules/
+
+# Build outputs
+dist/
+web_frontend/dist/
+android_frontend/.expo/
+android_frontend/dist/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local databases & temp files
+*.sqlite-wal
+*.sqlite-shm
+*.log
+.DS_Store
+Thumbs.db
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem

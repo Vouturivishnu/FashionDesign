@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#090b0f" />
+  <title>3D Fashion — Clothing Design, Try-On &amp; Tailoring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/atelier.css" />
+</head>
+<body>
+  <!-- 1. AUTHENTICATION SCREEN (LOGIN / SIGN UP) -->
+  <section class="auth-screen active" id="auth-screen">
+    <div class="auth-shell">
+      <div class="auth-showcase">
+        <div>
+          <div class="auth-kicker">
+            <svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 2L3 7l9 5 9-5-9-5z"/><path d="M3 17l9 5 9-5"/><path d="M3 12l9 5 9-5"/></svg>
+            <span>3D FASHION // v2.4</span>
+          </div>
+          <h1 class="auth-hero-title">3D Apparel Engineering &amp; Tailoring Suite</h1>
+          <p class="auth-hero-sub">Full-stack Three.js WebGL2 garment CAD, CIE L*a*b* skin-tone colorimetry, FASHN VTON neural try-on, and direct tailor dispatch with GLB, OBJ &amp; Tech-Pack compilation.</p>
+          <div class="auth-feature-grid">
+            <div class="auth-feat"><strong>WebGL2 Garment CAD</strong><span>11 sculpted patterns · 12 PBR weaves</span></div>
+            <div class="auth-feat"><strong>Neural Try-On Engine</strong><span>Pose-warped garment synthesis</span></div>
+            <div class="auth-feat"><strong>L*a*b* Colour Advisor</strong><span>Camera ITA° &amp; undertone matching</span></div>
+            <div class="auth-feat"><strong>Bespoke Tailor Dispatch</strong><span>Measurements, custom tailors &amp; tracking</span></div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;font-family:'Space Mono',monospace;font-size:10.5px;color:#64748b;border-top:1px solid var(--border);padding-top:12px;">
+          <span>SUBSYSTEM: WEBGL2 / ACES-FILMIC</span>
+          <span style="color:#34d399;">● PIPELINE ONLINE</span>
+        </div>
+      </div>
+
+      <div class="auth-mobile-hero">
+        <div class="auth-kicker">
+          <svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 2L3 7l9 5 9-5-9-5z"/><path d="M3 17l9 5 9-5"/><path d="M3 12l9 5 9-5"/></svg>
+          <span>3D FASHION // MOBILE &amp; DESKTOP</span>
+        </div>
+        <div style="font-family:'Outfit',sans-serif;font-size:20px;font-weight:800;color:#ffffff;line-height:1.15;">3D Apparel Engineering &amp; Try-On</div>
+        <div style="font-size:11.5px;color:var(--muted);line-height:1.4;">Step 1: Sign in → Colour Advisor → 3D Studio → Virtual Try-On → Tailor Dispatch</div>
+      </div>
+
+      <form class="auth-card" id="auth-form" novalidate>
+        <div class="auth-role-switch" aria-label="Select Portal">
+          <button type="button" class="auth-role-btn active" id="role-btn-user">User</button>
+          <a href="/tailor.html" class="auth-role-btn" id="role-btn-tailor">Tailor →</a>
+        </div>
+
+        <div>
+          <h2 style="font-family:'Outfit',sans-serif;font-size:22px;font-weight:800;color:#ffffff;" id="auth-heading">Welcome back</h2>
+          <p style="font-size:12px;color:#94a3b8;margin-top:3px;" id="auth-sub">Sign in with your email, phone number, and password to open your design workspace.</p>
+        </div>
+
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="auth-tab-login">Sign In</button>
+          <button type="button" class="auth-tab" id="auth-tab-signup">Create Account</button>
+        </div>
+
+        <div class="auth-error" id="auth-error"></div>
+
+        <div class="field-grp" id="grp-fullname" style="display:none;">
+          <label class="field-lbl" for="auth-name">Full Name</label>
+          <input class="field-inp" id="auth-name" type="text" placeholder="e.g. Vishnu Atelier" />
+        </div>
+
+        <div class="field-grp">
+          <label class="field-lbl" for="auth-email">Email Address</label>
+          <input class="field-inp" id="auth-email" type="email" placeholder="designer@studio3d.com" required />
+        </div>
+
+        <div class="field-grp">
+          <label class="field-lbl" for="auth-phone">Phone Number</label>
+          <input class="field-inp" id="auth-phone" type="tel" placeholder="+91 98765 43210" required />
+        </div>
+
+        <div class="field-grp">
+          <label class="field-lbl" for="auth-password">Password</label>
+          <div class="field-wrap">
+            <input class="field-inp" id="auth-password" type="password" placeholder="Minimum 6 characters" required style="padding-right:36px;" />
+            <button type="button" class="eye-btn" id="btn-toggle-pass" title="Toggle Password Visibility"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+
+        <button type="submit" class="auth-submit" id="auth-submit-btn">Sign In to Home Studio →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 2. HOME DASHBOARD SCREEN -->
+  <section class="home-screen" id="home-screen">
+    <header class="home-header">
+      <div class="brand-block">
+        <div class="brand-badge">
+          <svg class="svg-ico" style="width:15px;height:15px;color:#38bdf8;" viewBox="0 0 24 24"><path d="M12 2L3 7l9 5 9-5-9-5z"/><path d="M3 17l9 5 9-5"/><path d="M3 12l9 5 9-5"/></svg>
+          3D Fashion
+        </div>
+        <span class="mono" style="font-size:10.5px;color:var(--muted);">/ Workspace</span>
+      </div>
+      <nav class="home-nav">
+        <button class="home-nav-btn active" data-hsec="sec-hero">Overview</button>
+        <button class="home-nav-btn" id="nav-go-studio">3D Design Studio</button>
+        <button class="home-nav-btn" id="nav-go-tryon">Try-On Studio</button>
+        <button class="home-nav-btn" id="nav-go-advisor">Colour Advisor</button>
+        <button class="home-nav-btn" id="nav-go-tailor">Select Tailor</button>
+        <button class="home-nav-btn" data-hsec="sec-templates">Templates</button>
+        <button class="home-nav-btn" data-hsec="sec-saved">Saved Designs</button>
+        <button class="home-nav-btn" data-hsec="sec-order-history">Order History</button>
+      </nav>
+      <div class="header-actions">
+        <div class="user-pill" id="home-user-pill">
+          <span class="user-avatar" id="home-avatar">VD</span>
+          <span id="home-user-label">designer@studio3d.com</span>
+        </div>
+        <button class="hdr-btn primary" id="btn-new-design">+ New 3D Design</button>
+        <button class="hdr-btn" id="btn-home-logout">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="home-scroll">
+      <div class="home-container">
+        <div class="hero-banner" id="sec-hero">
+          <div style="max-width:660px;">
+            <div class="mono" style="font-size:10.5px;font-weight:700;letter-spacing:0.9px;text-transform:uppercase;color:#38bdf8;">WORKSTATION // CAD SUITE OVERVIEW</div>
+            <h2 style="font-family:'Outfit',sans-serif;font-size:25px;font-weight:700;letter-spacing:-0.02em;color:#ffffff;margin-top:5px;" id="home-welcome-title">Welcome back, Designer</h2>
+            <p style="font-size:12.5px;color:#8b98ad;margin-top:5px;line-height:1.5;" id="home-welcome-meta">Account verified · Launch a CAD workspace module below or open a pattern blueprint.</p>
+            <div class="hero-stats">
+              <div class="stat-pill"><b id="home-stat-saved">0</b><span>Saved Projects</span></div>
+              <div class="stat-pill"><b id="home-stat-orders">0</b><span>Tailor Orders</span></div>
+              <div class="stat-pill"><b>11</b><span>CAD Silhouettes</span></div>
+              <div class="stat-pill"><b>12</b><span>PBR Materials</span></div>
+              <div class="stat-pill"><b>4</b><span>Export Formats</span></div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <button class="hdr-btn primary" id="btn-home-start-flow" style="padding:10px 18px;font-size:12.5px;">Start Step 1: Colour Advisor →</button>
+            <button class="hdr-btn accent" id="btn-launch-studio" style="justify-content:center;padding:9px 18px;font-size:12.5px;">Open Step 2: 3D Clothing Studio →</button>
+            <button class="hdr-btn" id="btn-browse-templates" style="justify-content:center;padding:8px 16px;">Browse Pattern Blocks</button>
+          </div>
+        </div>
+
+        <div id="sec-journey">
+          <div class="sec-head">
+            <div class="sec-title">Step-by-Step Studio Workflow</div>
+            <div class="sec-sub mono">Guided End-to-End Pipeline</div>
+          </div>
+          <div class="journey-stepper">
+            <button type="button" class="journey-step" data-jstep="advisor">
+              <span class="step-num">01</span>
+              <div>
+                <div style="font-size:12.5px;font-weight:700;color:#fff;">Colour Advisor</div>
+                <div style="font-size:11px;color:var(--muted);">Camera skin-tone palette</div>
+              </div>
+            </button>
+            <button type="button" class="journey-step" data-jstep="studio">
+              <span class="step-num">02</span>
+              <div>
+                <div style="font-size:12.5px;font-weight:700;color:#fff;">3D Design Studio</div>
+                <div style="font-size:11px;color:var(--muted);">Silhouette, fabric &amp; logo</div>
+              </div>
+            </button>
+            <button type="button" class="journey-step" data-jstep="tryon">
+              <span class="step-num">03</span>
+              <div>
+                <div style="font-size:12.5px;font-weight:700;color:#fff;">Virtual Try-On</div>
+                <div style="font-size:11px;color:var(--muted);">Preview design on model</div>
+              </div>
+            </button>
+            <button type="button" class="journey-step" data-jstep="tailor">
+              <span class="step-num">04</span>
+              <div>
+                <div style="font-size:12.5px;font-weight:700;color:#fff;">Select Tailor</div>
+                <div style="font-size:11px;color:var(--muted);">Measurements &amp; order</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div id="sec-modules">
+          <div class="sec-head">
+            <div class="sec-title">Suite Modules</div>
+            <div class="sec-sub mono">MOD-01 .. MOD-04</div>
+          </div>
+          <div class="mod-grid-3">
+            <div class="suite-card" id="card-open-studio">
+              <span class="suite-pill">MOD-01 · WEBGL2 CAD</span>
+              <div style="font-family:'Outfit',sans-serif;font-size:15.5px;font-weight:700;color:#ffffff;">3D Clothing Design Studio</div>
+              <p style="font-size:11.5px;color:#8b98ad;line-height:1.45;flex:1;">Real-time Three.js apparel modeling, 12 PBR fabrics, PANTONE® colour zones, UV decal placement &amp; .GLB/.OBJ/.PDF exports.</p>
+              <button type="button" class="tpl-cta" style="width:fit-content;">Launch 3D Studio →</button>
+            </div>
+            <div class="suite-card" id="card-open-tryon">
+              <span class="suite-pill" style="background:rgba(52,211,153,0.1);border-color:rgba(52,211,153,0.28);color:#6ee7b7;">MOD-02 · FASHN VTON</span>
+              <div style="font-family:'Outfit',sans-serif;font-size:15.5px;font-weight:700;color:#ffffff;">Virtual Try-On Studio</div>
+              <p style="font-size:11.5px;color:#8b98ad;line-height:1.45;flex:1;">Synthesize 3D studio garments or wardrobe apparel onto person portraits via TryOnPipeline &amp; Instant HD Pose-Warp.</p>
+              <button type="button" class="tpl-cta" style="width:fit-content;">Open Try-On →</button>
+            </div>
+            <div class="suite-card" id="card-open-advisor">
+              <span class="suite-pill" style="background:rgba(129,140,248,0.1);border-color:rgba(129,140,248,0.28);color:#c7d2fe;">MOD-03 · COLORIMETRY</span>
+              <div style="font-family:'Outfit',sans-serif;font-size:15.5px;font-weight:700;color:#ffffff;">Colour Advisor (Camera)</div>
+              <p style="font-size:11.5px;color:#8b98ad;line-height:1.45;flex:1;">Analyze portrait CIE L*a*b* skin tone, ITA° &amp; undertone via webcam or image upload and sync palettes into 3D CAD.</p>
+              <button type="button" class="tpl-cta" style="width:fit-content;">Open Advisor →</button>
+            </div>
+            <div class="suite-card" id="card-open-tailor">
+              <span class="suite-pill" style="background:rgba(251,191,36,0.1);border-color:rgba(251,191,36,0.28);color:#fcd34d;">MOD-04 · DISPATCH</span>
+              <div style="font-family:'Outfit',sans-serif;font-size:15.5px;font-weight:700;color:#ffffff;">Tailor Selection &amp; Orders</div>
+              <p style="font-size:11.5px;color:#8b98ad;line-height:1.45;flex:1;">Select master or custom local tailors, configure body measurements, attach Tech-Pack specs &amp; track manufacturing.</p>
+              <button type="button" class="tpl-cta" style="width:fit-content;">Open Tailor Dispatch →</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="sec-templates">
+          <div class="sec-head">
+            <div>
+              <div class="sec-title">Garment Starter Blueprints</div>
+              <div class="sec-sub">Pick a sculpted 3D silhouette to customize fabric, PANTONE® sections &amp; artwork</div>
+            </div>
+          </div>
+          <div class="tpl-grid" id="home-template-grid"></div>
+        </div>
+
+        <div id="sec-saved">
+          <div class="sec-head">
+            <div>
+              <div class="sec-title">Your Saved 3D Designs</div>
+              <div class="sec-sub">Resume editing, rename, or manage projects saved to your account</div>
+            </div>
+          </div>
+          <div class="saved-grid" id="home-saved-grid"></div>
+        </div>
+
+        <div id="sec-order-history">
+          <div class="sec-head">
+            <div>
+              <div class="sec-title">Tailor Orders &amp; Designing Status History</div>
+              <div class="sec-sub">Track designs sent to tailors, workshop acknowledgements &amp; full status timeline</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button type="button" class="hdr-btn" id="btn-refresh-user-orders">↻ Refresh Status</button>
+              <button type="button" class="hdr-btn primary" id="btn-home-send-tailor">+ Send Design to Tailor</button>
+            </div>
+          </div>
+          <div class="user-orders-history" id="home-orders-history"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 3D CLOTHING DESIGN STUDIO SCREEN -->
+  <div class="app-shell" id="studio-screen">
+    <header class="studio-header">
+      <div class="brand-block">
+        <button class="hdr-btn" id="btn-back-home" title="Return to Dashboard">← Home</button>
+        <div class="brand-badge">
+          <svg class="svg-ico" style="width:14px;height:14px;color:#38bdf8;" viewBox="0 0 24 24"><path d="M12 2L3 7l9 5 9-5-9-5z"/><path d="M3 17l9 5 9-5"/><path d="M3 12l9 5 9-5"/></svg>
+          3D Fashion
+        </div>
+        <input type="text" id="design-title-input" class="design-name-input" value="Bespoke Oatmeal Polo" title="Rename Design" />
+        <span class="mono" id="studio-price-badge" style="font-size:11px;font-weight:700;color:#34d399;background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.32);padding:3px 8px;border-radius:5px;white-space:nowrap;">Est. ₹2,049</span>
+        <div class="brand-sub" id="spec-summary">Polo Shirt · Pique Knit · #CBBBA0</div>
+      </div>
+
+      <div class="header-actions">
+        <button class="hdr-btn" id="btn-save-design"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Save</button>
+        <button class="hdr-btn" id="btn-open-saved"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Saved (<span id="saved-count">0</span>)</button>
+        <div class="dropdown-wrap">
+          <button class="hdr-btn" id="btn-export-menu"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export</button>
+          <div class="dropdown-menu" id="export-dropdown">
+            <button class="dropdown-item" id="exp-preview-png"><span>Download Preview</span><small>.PNG</small></button>
+            <button class="dropdown-item" id="exp-front-back"><span>Front &amp; Back Views</span><small>2× .PNG</small></button>
+            <button class="dropdown-item" id="exp-glb"><span>Export 3D Model</span><small>.GLB</small></button>
+            <button class="dropdown-item" id="exp-obj"><span>Export 3D Mesh</span><small>.OBJ</small></button>
+            <button class="dropdown-item" id="exp-pdf"><span>Tailor Tech-Pack Spec</span><small>.PDF</small></button>
+          </div>
+        </div>
+        <button class="hdr-btn" id="btn-studio-advisor" title="Open Camera Colour Advisor"><svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="8" r="1.2"/><circle cx="8" cy="13" r="1.2"/><circle cx="16" cy="13" r="1.2"/></svg>Colour Advisor</button>
+        <button class="hdr-btn accent" id="btn-studio-tryon" title="Send 3D Garment to Step 3 Virtual Try-On"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>Next: Try-On →</button>
+        <button class="hdr-btn" id="btn-studio-tailor" title="Dispatch Garment to Selected Tailor"><svg class="svg-ico" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>Tailor →</button>
+        <div class="user-pill" id="studio-user-pill" title="Signed-in Account">
+          <span class="user-avatar" id="studio-avatar">VD</span>
+          <span id="studio-user-name">Designer</span>
+        </div>
+        <button class="hdr-btn" id="btn-studio-logout">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="stage-wrap">
+      <div id="viewport"></div>
+
+      <div class="cam-presets-bar">
+        <button class="cam-chip active" data-cam="hero">3/4 Hero</button>
+        <button class="cam-chip" data-cam="front">Front</button>
+        <button class="cam-chip" data-cam="back">Back</button>
+        <button class="cam-chip" data-cam="side">Side</button>
+        <button class="cam-chip" data-cam="reset">Reset</button>
+      </div>
+
+      <div class="float-col float-left">
+        <div class="glass-panel" data-mobpanel="garment">
+          <div class="panel-title"><span>GARMENT</span><button type="button" class="mob-panel-close">Done</button></div>
+          <div class="garment-list" id="garment-list"></div>
+        </div>
+
+        <div class="glass-panel" data-mobpanel="color">
+          <div class="panel-title">
+            <span>COLOUR</span>
+            <span style="font-size:9px;color:#38bdf8;" id="active-zone-label">All Sections</span>
+            <button type="button" class="mob-panel-close">Done</button>
+          </div>
+          <div class="zone-tabs" id="zone-tabs">
+            <button class="zone-tab active" data-zone="all">All</button>
+            <button class="zone-tab" data-zone="body">Body</button>
+            <button class="zone-tab" data-zone="sleeves">Sleeves</button>
+            <button class="zone-tab" data-zone="collar">Collar</button>
+            <button class="zone-tab" data-zone="pockets">Pockets</button>
+          </div>
+          <div class="pantone-brand">
+            <span>PANTONE<sup style="font-size:6px;">®</sup></span>
+            <span id="active-color-name" style="color:#94a3b8;font-weight:500;">Oatmeal Heather</span>
+          </div>
+          <div class="pantone-grid" id="pantone-grid"></div>
+          <div class="color-inputs-row">
+            <input type="color" id="color-picker" value="#CBBBA0" />
+            <input type="text" id="hex-input" class="hex-input" value="#CBBBA0" maxlength="7" />
+          </div>
+          <div class="combo-row" id="combo-row"></div>
+        </div>
+
+        <div class="glass-panel" data-mobpanel="fabric-dots">
+          <div class="panel-title">FABRIC</div>
+          <div class="fabric-circles" id="fabric-circles"></div>
+        </div>
+      </div>
+
+      <div class="float-col float-right">
+        <div class="glass-panel" data-mobpanel="fabric">
+          <div class="panel-title">
+            <span>FABRIC LIBRARY</span>
+            <span id="fabric-gsm-badge" style="color:#38bdf8;font-size:9px;">220 GSM</span>
+            <button type="button" class="mob-panel-close">Done</button>
+          </div>
+          <div class="fabric-list" id="fabric-list"></div>
+        </div>
+
+        <div class="glass-panel" data-mobpanel="artwork">
+          <div class="panel-title">
+            <span>TEXTURE / ARTWORK</span>
+            <button class="ico-mini" id="btn-add-layer" title="Add New Artwork Layer">+ Add</button>
+            <button type="button" class="mob-panel-close">Done</button>
+          </div>
+          <div class="seg-tabs">
+            <button class="seg-tab active" id="tab-layers">Layers</button>
+            <button class="seg-tab" id="tab-artwork">Artwork &amp; Pattern</button>
+          </div>
+
+          <div class="layers-list" id="layers-list"></div>
+
+          <div class="artwork-pane" id="pane-artwork">
+            <div class="chip-row">
+              <button class="mini-chip active" data-preset="default">FA Crest</button>
+              <button class="mini-chip" data-preset="atelier">Atelier</button>
+              <button class="mini-chip" data-preset="none">Clear</button>
+            </div>
+            <label class="upload-zone-btn">
+              Upload Custom Logo (.PNG / .SVG)
+              <input type="file" id="upload-logo" accept="image/*" hidden />
+            </label>
+            <label class="upload-zone-btn" style="border-color:rgba(129,140,248,0.5);background:rgba(129,140,248,0.12);">
+              Upload Repeat Pattern Tile
+              <input type="file" id="upload-pattern" accept="image/*" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="glass-panel" data-mobpanel="uv">
+          <div class="panel-title"><span>UV / PLACEMENT</span><button type="button" class="mob-panel-close">Done</button></div>
+          <div class="uv-toolbar">
+            <button class="uv-tool active" data-pzone="front">Chest</button>
+            <button class="uv-tool" data-pzone="back">Back</button>
+            <button class="uv-tool" data-pzone="leftSleeve">L-Sleeve</button>
+            <button class="uv-tool" data-pzone="rightSleeve">R-Sleeve</button>
+          </div>
+
+          <div class="uv-pair">
+            <div class="uv-box" id="uv-front">
+              <svg viewBox="0 0 80 86">
+                <path d="M24 8 L34 12 L40 16 L46 12 L56 8 L74 22 L66 38 L58 34 L58 78 L22 78 L22 34 L14 38 L6 22 Z" fill="currentColor" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+                <path d="M34 12 L40 24 L46 12" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
+              </svg>
+              <span class="uv-label">FRONT</span>
+              <div class="uv-reticle" id="reticle-front" style="left:36%;top:34%;"></div>
+            </div>
+            <div class="uv-box" id="uv-back">
+              <svg viewBox="0 0 80 86">
+                <path d="M24 8 Q40 13 56 8 L74 22 L66 38 L58 34 L58 78 L22 78 L22 34 L14 38 L6 22 Z" fill="currentColor" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+              </svg>
+              <span class="uv-label">BACK</span>
+              <div class="uv-reticle" id="reticle-back" style="left:50%;top:34%;display:none;"></div>
+            </div>
+          </div>
+
+          <div class="slider-row">
+            <span>Size</span>
+            <input type="range" id="uv-scale" min="0.4" max="1.9" step="0.05" value="1.0" />
+          </div>
+          <div class="slider-row" style="margin-top:4px;">
+            <span>Rotate</span>
+            <input type="range" id="uv-rot" min="-180" max="180" step="5" value="0" />
+          </div>
+        </div>
+      </div>
+
+      <div class="cad-hud-tag">WEBGL2 · ACES FILMIC · PBR GLSL SHADER</div>
+      <div class="bottom-dock">
+        <button class="dock-btn" id="dock-rotate"><svg class="svg-ico" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Rotate</button>
+        <button class="dock-btn" id="dock-zoom-in"><svg class="svg-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>Zoom+</button>
+        <button class="dock-btn" id="dock-zoom-out"><svg class="svg-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>Zoom-</button>
+        <button class="dock-btn" id="dock-pan"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M5 9l-3 3 3 3"/><path d="M9 5l3-3 3 3"/><path d="M15 19l-3 3-3-3"/><path d="M19 9l3 3-3 3"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/></svg>Pan</button>
+        <button class="dock-btn" id="dock-fit"><svg class="svg-ico" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>Fit</button>
+        <button class="dock-btn active" id="dock-grid"><svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>Grid</button>
+        <button class="dock-shot" id="dock-screenshot"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Render Shot</button>
+      </div>
+      <div class="mob-inspector-bar" id="mob-inspector-bar">
+        <button type="button" class="mob-insp-btn" data-mpanel="garment">Garment</button>
+        <button type="button" class="mob-insp-btn" data-mpanel="color">Colour</button>
+        <button type="button" class="mob-insp-btn" data-mpanel="fabric">Fabric</button>
+        <button type="button" class="mob-insp-btn" data-mpanel="artwork">Artwork</button>
+        <button type="button" class="mob-insp-btn" data-mpanel="uv">UV</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. VIRTUAL TRY-ON STUDIO SCREEN -->
+  <section class="module-screen" id="tryon-screen">
+    <header class="home-header">
+      <div class="brand-block">
+        <button class="hdr-btn" id="btn-tryon-home">← Home</button>
+        <div class="brand-badge">Virtual Try-On</div>
+        <span class="step-badge">Step 3 / 4</span>
+      </div>
+      <nav class="home-nav">
+        <button class="home-nav-btn" id="tryon-go-studio">3D Clothing Studio</button>
+        <button class="home-nav-btn active">Try-On Studio</button>
+        <button class="home-nav-btn" id="tryon-go-advisor">Colour Advisor</button>
+        <button class="home-nav-btn" id="tryon-go-tailor">Select Tailor</button>
+      </nav>
+      <div class="header-actions">
+        <div class="user-pill">
+          <span class="user-avatar" id="tryon-avatar">VD</span>
+          <span id="tryon-user-name">Designer</span>
+        </div>
+        <button class="hdr-btn" id="btn-tryon-logout">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="module-scroll">
+      <div class="module-container">
+        <div class="vton-notice" id="vton-backend-banner">Connecting to Virtual Try-On backend on this server...</div>
+        <div class="tryon-grid">
+          <div class="mod-card">
+            <h3>Person Reference</h3>
+            <div class="vton-box"><img id="vton-person-preview" alt="Selected person" style="display:none;" /><span id="vton-person-empty" style="color:#64748b;font-size:12px;">Select or upload a person photo</span></div>
+            <div style="font-size:11.5px;color:#94a3b8;" id="vton-person-meta"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <label class="hdr-btn primary" style="cursor:pointer;">
+                Upload Person Photo
+                <input type="file" id="vton-upload-person" accept="image/*" hidden />
+              </label>
+              <button class="hdr-btn" id="btn-vton-open-advisor">Use Camera via Colour Advisor</button>
+            </div>
+            <div class="vton-strip-head">
+              <span>Saved &amp; repo person photos:</span>
+              <button type="button" class="vton-restore-btn" id="btn-vton-restore-persons" style="display:none;">Restore removed</button>
+            </div>
+            <div class="vton-thumbs" id="vton-person-thumbs"></div>
+          </div>
+
+          <div class="mod-card">
+            <h3>Garment Input</h3>
+            <div class="vton-box"><img id="vton-garment-preview" alt="Selected garment" style="display:none;" /><span id="vton-garment-empty" style="color:#64748b;font-size:12px;">Select, upload, or capture your 3D garment</span></div>
+            <div style="font-size:11.5px;color:#94a3b8;" id="vton-garment-meta"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <label class="hdr-btn primary" style="cursor:pointer;">
+                Upload Garment Photo
+                <input type="file" id="vton-upload-garment" accept="image/*" hidden />
+              </label>
+              <button class="hdr-btn accent" id="btn-vton-use-3d">Capture Current 3D Garment</button>
+            </div>
+            <div class="vton-strip-head">
+              <span>Garments &amp; custom 3D designs:</span>
+              <button type="button" class="vton-restore-btn" id="btn-vton-restore-garments" style="display:none;">Restore removed</button>
+            </div>
+            <div class="vton-thumbs" id="vton-garment-thumbs"></div>
+          </div>
+
+          <div class="mod-card">
+            <h3>Inference &amp; Output</h3>
+            <div class="vton-field">
+              <label>Speed / Quality Mode</label>
+              <select id="vton-mode">
+                <option value="quality">Full Quality AI — Real fashn-vton-1.5 (Best, ~20 min on CPU)</option>
+                <option value="fast" selected>Fast Preview — 2D HD Pose-Warp (~8s on CPU)</option>
+                <option value="instant">Instant Preview — 2D Pose-Warp (~5s)</option>
+              </select>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div class="vton-field">
+                <label>Category</label>
+                <select id="vton-category">
+                  <option value="tops" selected>Shirt / Top (tops)</option>
+                  <option value="full-outfit">Shirt + Pants (full-outfit)</option>
+                  <option value="bottoms">Pants / Bottoms (bottoms)</option>
+                  <option value="one-pieces">Dress / One-Piece</option>
+                </select>
+              </div>
+              <div class="vton-field">
+                <label>Garment Photo Type</label>
+                <select id="vton-photo-type">
+                  <option value="model" selected>model</option>
+                  <option value="flat-lay">flat-lay</option>
+                </select>
+              </div>
+            </div>
+            <div class="vton-field">
+              <label>Pants / Bottoms (optional)</label>
+              <select id="vton-bottom-garment"><option value="">Same as Garment Image</option></select>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div class="vton-field">
+                <label><span>Timesteps</span><span id="vton-lbl-steps">10</span></label>
+                <input type="range" id="vton-steps" min="2" max="50" value="10" />
+              </div>
+              <div class="vton-field">
+                <label>Seed</label>
+                <input type="number" id="vton-seed" value="42" />
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="hdr-btn primary" id="btn-vton-run" style="flex:1;justify-content:center;padding:9px 14px;">Generate Virtual Try-On</button>
+              <button class="hdr-btn" id="btn-vton-preprocess">Preprocess Pose/Mask</button>
+            </div>
+            <div id="vton-status"></div>
+            <div id="vton-progress-wrap" style="display:none;">
+              <div style="height:7px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden;">
+                <div id="vton-progress-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#818cf8);transition:width 0.3s ease;"></div>
+              </div>
+              <div id="vton-progress-text" style="font-size:11px;color:#94a3b8;margin-top:4px;"></div>
+            </div>
+            <div class="vton-box" style="height:280px;">
+              <img id="vton-result-preview" alt="Try-on result" style="display:none;" />
+              <span id="vton-result-placeholder" style="color:#64748b;font-size:12px;text-align:center;padding:14px;">Select Person + Garment (or capture your 3D design) and click <strong>Generate Virtual Try-On</strong>.</span>
+            </div>
+            <div id="vton-result-actions" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+          </div>
+        </div>
+        <div class="mod-card">
+          <h3>Recent Try-On &amp; Preprocessed Outputs</h3>
+          <div class="vton-thumbs" id="vton-outputs-strip" style="max-height:110px;"></div>
+        </div>
+        <div class="step-flow-bar">
+          <div class="step-flow-meta"><strong>Step 3 of 4</strong> · Previewed your garment? Continue to select a tailor and send measurements.</div>
+          <div class="step-flow-actions">
+            <button type="button" class="hdr-btn" id="vton-step-back">← Back: 3D Studio</button>
+            <button type="button" class="hdr-btn primary" id="vton-step-next">Next: Select Tailor →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. COLOUR ADVISOR (CAMERA) SCREEN -->
+  <section class="module-screen" id="advisor-screen">
+    <header class="home-header">
+      <div class="brand-block">
+        <button class="hdr-btn" id="btn-advisor-home">← Home</button>
+        <div class="brand-badge">Colour Advisor</div>
+        <span class="step-badge">Step 1 / 4</span>
+      </div>
+      <nav class="home-nav">
+        <button class="home-nav-btn" id="advisor-go-studio">3D Clothing Studio</button>
+        <button class="home-nav-btn" id="advisor-go-tryon">Try-On Studio</button>
+        <button class="home-nav-btn active">Colour Advisor</button>
+        <button class="home-nav-btn" id="advisor-go-tailor">Select Tailor</button>
+      </nav>
+      <div class="header-actions">
+        <div class="user-pill">
+          <span class="user-avatar" id="advisor-avatar">VD</span>
+          <span id="advisor-user-name">Designer</span>
+        </div>
+        <button class="hdr-btn" id="btn-advisor-logout">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="module-scroll">
+      <div class="module-container">
+        <div class="advisor-grid">
+          <div class="mod-card">
+            <h3>Portrait Capture</h3>
+            <div class="vton-box" style="height:340px;">
+              <video id="adv-video" autoplay playsinline style="display:none;border-radius:8px;"></video>
+              <img id="adv-preview" alt="Photo for skin-tone analysis" style="display:none;" />
+              <span id="adv-placeholder" style="color:#64748b;font-size:12.5px;text-align:center;padding:18px;">Click <strong>Start Camera</strong> to take a live photo, or <strong>Upload Photo</strong> / click any portrait below.</span>
+            </div>
+            <canvas id="adv-canvas" style="display:none;"></canvas>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="hdr-btn primary" id="btn-adv-cam-start"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Start Camera</button>
+              <button class="hdr-btn primary" id="btn-adv-cam-capture" style="display:none;background:#10b981;color:#052e16;border-color:#10b981;">Take Photo &amp; Analyze</button>
+              <button class="hdr-btn" id="btn-adv-cam-stop" style="display:none;">Stop Camera</button>
+              <label class="hdr-btn" style="cursor:pointer;">
+                Upload Photo
+                <input type="file" id="adv-upload-input" accept="image/*" hidden />
+              </label>
+              <button class="hdr-btn" id="btn-adv-analyze-selected">Analyze Selected Person</button>
+            </div>
+            <div id="adv-status"></div>
+            <div style="font-size:11px;color:#94a3b8;">Or click any saved portrait below to analyze:</div>
+            <div class="vton-thumbs" id="adv-thumbs"></div>
+          </div>
+
+          <div class="mod-card">
+            <h3>Colorimetry &amp; Palette</h3>
+            <div id="adv-results" style="color:#94a3b8;font-size:12.5px;line-height:1.55;">
+              Take a live photo or select an image on the left to detect your skin tone, undertone, contrast, and best shirt &amp; pant colours — then click <strong>Apply to 3D Design →</strong> on any swatch!
+            </div>
+          </div>
+        </div>
+        <div class="step-flow-bar">
+          <div class="step-flow-meta"><strong>Step 1 of 4</strong> · Pick your flattering palette or continue directly to the 3D Clothing Studio.</div>
+          <div class="step-flow-actions">
+            <button type="button" class="hdr-btn" id="adv-step-back">← Back to Home</button>
+            <button type="button" class="hdr-btn primary" id="adv-step-next">Next: 3D Clothing Studio →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SELECT YOUR TAILOR & SEND GARMENT ORDERS SCREEN -->
+  <section class="module-screen" id="tailor-screen">
+    <header class="home-header">
+      <div class="brand-block">
+        <button class="hdr-btn" id="btn-tailor-home">← Home</button>
+        <div class="brand-badge">Tailor Dispatch</div>
+        <span class="step-badge">Step 4 / 4</span>
+      </div>
+      <nav class="home-nav">
+        <button class="home-nav-btn" id="tailor-go-studio">3D Clothing Studio</button>
+        <button class="home-nav-btn" id="tailor-go-tryon">Try-On Studio</button>
+        <button class="home-nav-btn" id="tailor-go-advisor">Colour Advisor</button>
+        <button class="home-nav-btn active">Select Tailor</button>
+      </nav>
+      <div class="header-actions">
+        <div class="user-pill">
+          <span class="user-avatar" id="tailor-avatar">VD</span>
+          <span id="tailor-user-name">Designer</span>
+        </div>
+        <button class="hdr-btn" id="btn-tailor-logout">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="module-scroll">
+      <div class="module-container">
+        <div class="tailor-layout">
+          <!-- LEFT COLUMN: DESIGNED GARMENT + MEASUREMENTS -->
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="mod-card">
+              <h3>Garment Specification</h3>
+              <div class="vton-field">
+                <label>Choose 3D Design</label>
+                <select id="tlr-design-select"></select>
+              </div>
+              <div class="vton-box" style="height:210px;background:#14171c;">
+                <img id="tlr-garment-thumb" alt="Designed 3D garment" style="max-height:100%;object-fit:contain;" />
+              </div>
+              <div id="tlr-garment-spec" style="font-size:12px;color:#cbd5e1;line-height:1.5;"></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="hdr-btn" id="btn-tlr-edit-3d">← Edit in 3D Studio</button>
+                <button class="hdr-btn" id="btn-tlr-pdf"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Tech-Pack PDF</button>
+              </div>
+            </div>
+
+            <div class="mod-card">
+              <h3>Measurements &amp; Cut</h3>
+              <div>
+                <div style="font-size:11px;color:#94a3b8;font-weight:600;margin-bottom:6px;">Quick Size Preset (cm)</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;" id="tlr-size-pills">
+                  <button type="button" class="mini-chip" data-size="XS">XS</button>
+                  <button type="button" class="mini-chip" data-size="S">S</button>
+                  <button type="button" class="mini-chip" data-size="M" style="background:#38bdf8;color:#0b0e14;border-color:#38bdf8;">M</button>
+                  <button type="button" class="mini-chip" data-size="L">L</button>
+                  <button type="button" class="mini-chip" data-size="XL">XL</button>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div class="vton-field"><label>Chest (cm)</label><input class="tlr-input" id="tlr-m-chest" type="number" value="98" /></div>
+                <div class="vton-field"><label>Waist (cm)</label><input class="tlr-input" id="tlr-m-waist" type="number" value="84" /></div>
+                <div class="vton-field"><label>Shoulder (cm)</label><input class="tlr-input" id="tlr-m-shoulder" type="number" value="45" /></div>
+                <div class="vton-field"><label>Garment Length (cm)</label><input class="tlr-input" id="tlr-m-length" type="number" value="71" /></div>
+              </div>
+              <div class="vton-field">
+                <label>Tailoring Fit Cut</label>
+                <select id="tlr-fit">
+                  <option value="Slim Tailored">Slim Tailored</option>
+                  <option value="Regular Classic" selected>Regular Classic</option>
+                  <option value="Relaxed / Streetwear Boxy">Relaxed / Streetwear Boxy</option>
+                </select>
+              </div>
+              <div class="vton-field">
+                <label>Contact Phone / Delivery Address</label>
+                <input class="tlr-input" id="tlr-contact" type="text" placeholder="+91 98765 43210 · Studio Delivery" />
+              </div>
+              <div class="vton-field">
+                <label>Special Stitching Instructions</label>
+                <textarea class="tlr-textarea" id="tlr-notes" rows="2" placeholder="e.g. Reinforced collar interlining, mother-of-pearl buttons, monogram on cuff"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: PICK YOUR OWN TAILOR + DISPATCH + ACTIVE ORDERS -->
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="mod-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                <div>
+                  <h3>Tailor Directory</h3>
+                  <div style="font-size:11.5px;color:var(--muted);">Select a master tailor or register a personal workshop</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  <button type="button" class="mini-chip" id="btn-tlr-refresh-dir">↻ Refresh Tailors</button>
+                  <button class="hdr-btn" id="btn-tlr-toggle-custom">+ Add My Own Tailor</button>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <input class="tlr-input" id="tlr-search" type="text" placeholder="Search tailor by name, city, or garment specialty..." style="flex:1;min-width:210px;" />
+                <div style="display:flex;gap:5px;flex-wrap:wrap;" id="tlr-filter-pills">
+                  <button type="button" class="mini-chip active" data-tfilter="ALL">All</button>
+                  <button type="button" class="mini-chip" data-tfilter="Shirts">Shirts &amp; Polos</button>
+                  <button type="button" class="mini-chip" data-tfilter="Outerwear">Outerwear</button>
+                  <button type="button" class="mini-chip" data-tfilter="Denim">Denim &amp; Trousers</button>
+                  <button type="button" class="mini-chip" data-tfilter="Couture">Dresses &amp; Silk</button>
+                </div>
+              </div>
+
+              <div id="tlr-custom-box" style="display:none;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.3);border-radius:11px;padding:12px;gap:9px;flex-direction:column;">
+                <div style="font-size:12.5px;font-weight:700;color:#7dd3fc;">Add Your Own Personal / Local Tailor</div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">
+                  <input class="tlr-input" id="cust-tlr-name" type="text" placeholder="Tailor Name (e.g. Ramesh Master)" />
+                  <input class="tlr-input" id="cust-tlr-shop" type="text" placeholder="Shop / Atelier Name" />
+                  <input class="tlr-input" id="cust-tlr-city" type="text" placeholder="City / Area" />
+                  <input class="tlr-input" id="cust-tlr-phone" type="text" placeholder="Phone / WhatsApp" />
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="hdr-btn primary" id="btn-save-custom-tailor">Save &amp; Select This Tailor</button>
+                  <button type="button" class="hdr-btn" id="btn-cancel-custom-tailor">Cancel</button>
+                </div>
+              </div>
+
+              <div class="tailor-grid" id="tlr-tailor-grid"></div>
+
+              <div style="margin-top:6px;padding:12px 14px;border-radius:8px;background:var(--bg);border:1px solid rgba(56,189,248,0.28);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+                <div id="tlr-dispatch-summary" style="font-size:12px;color:#cbd5e1;">
+                  Select a garment and tailor above to place your custom stitching order.
+                </div>
+                <button class="hdr-btn primary" id="btn-tlr-submit" style="padding:8px 15px;font-size:12px;">Send Clothes to Selected Tailor →</button>
+              </div>
+            </div>
+
+            <div class="mod-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <h3>Dispatch Queue (<span id="tlr-order-count">0</span>)</h3>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <button type="button" class="mini-chip" id="btn-tlr-refresh-orders">↻ Refresh Status</button>
+                  <span class="mono" style="font-size:10.5px;color:var(--muted);">Pipeline Tracking</span>
+                </div>
+              </div>
+              <div id="tlr-orders-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="step-flow-bar">
+          <div class="step-flow-meta"><strong>Step 4 of 4</strong> · Dispatch your custom garment order or jump back to refine your Try-On.</div>
+          <div class="step-flow-actions">
+            <button type="button" class="hdr-btn" id="tlr-step-back">← Back: Virtual Try-On</button>
+            <button type="button" class="hdr-btn primary" id="tlr-step-home">Done · Home Hub</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-overlay" id="saved-modal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <h2 style="font-size:17px;font-weight:800;">Saved Garment Designs</h2>
+          <p style="font-size:11.5px;color:var(--muted);">Load, rename, edit, or delete your saved 3D garments</p>
+        </div>
+        <button class="hdr-btn" id="btn-close-saved">Close</button>
+      </div>
+      <div class="saved-grid" id="saved-grid"></div>
+    </div>
+  </div>
+
+  <nav class="mobile-tabbar" id="mobile-tabbar" aria-label="Mobile Navigation">
+    <button type="button" class="mob-tab active" data-mobscreen="home">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="mob-tab" data-mobscreen="advisor">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="8" r="1.2"/><circle cx="8" cy="13" r="1.2"/><circle cx="16" cy="13" r="1.2"/></svg>
+      <span>Colours</span>
+    </button>
+    <button type="button" class="mob-tab" data-mobscreen="studio">
+      <svg viewBox="0 0 24 24"><path d="M12 2L3 7l9 5 9-5-9-5z"/><path d="M3 17l9 5 9-5"/><path d="M3 12l9 5 9-5"/></svg>
+      <span>3D CAD</span>
+    </button>
+    <button type="button" class="mob-tab" data-mobscreen="tryon">
+      <svg viewBox="0 0 24 24"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+      <span>Try-On</span>
+    </button>
+    <button type="button" class="mob-tab" data-mobscreen="tailor">
+      <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+      <span>Tailor</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

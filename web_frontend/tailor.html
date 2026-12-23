@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090b0f" />
+  <title>3D Fashion — Tailor Workshop Login &amp; Production Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/tailor/tailor.css" />
+</head>
+<body>
+  <!-- 1. TAILOR AUTHENTICATION SCREEN -->
+  <section class="auth-screen active" id="tailor-auth-screen">
+    <div class="auth-shell">
+      <div class="auth-showcase">
+        <div>
+          <div class="auth-kicker">
+            <svg class="svg-ico" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+            <span>3D FASHION // TAILOR PORTAL v2.4</span>
+          </div>
+          <h1 class="auth-hero-title">Bespoke Tailor Production &amp; Order Hub</h1>
+          <p class="auth-hero-sub">Sign in to inspect incoming 3D garment blueprints, review customer body measurements and fabric specs, advance stitching stages, and manage workshop availability.</p>
+          <div class="auth-feature-grid">
+            <div class="auth-feat"><strong>Incoming 3D Specs</strong><span>Silhouettes, fabrics &amp; PANTONE® zones</span></div>
+            <div class="auth-feat"><strong>Exact Measurements</strong><span>Chest, waist, shoulder, length &amp; cut</span></div>
+            <div class="auth-feat"><strong>5-Stage Pipeline</strong><span>Cutting → Stitching → QC → Dispatched</span></div>
+            <div class="auth-feat"><strong>Workshop Directory</strong><span>Live availability &amp; turnaround ETA</span></div>
+          </div>
+        </div>
+        <div class="auth-footer-meta">
+          <a href="/" class="back-link">← Customer Design Studio</a>
+          <span class="status-dot">● TAILOR QUEUE ONLINE</span>
+        </div>
+      </div>
+
+      <form class="auth-card" id="tailor-auth-form" novalidate>
+        <div class="auth-role-switch" aria-label="Select Portal">
+          <a href="/" class="auth-role-btn" id="role-btn-user">← User</a>
+          <button type="button" class="auth-role-btn active" id="role-btn-tailor">Tailor</button>
+        </div>
+
+        <div>
+          <h2 class="auth-heading" id="tlr-auth-heading">Tailor Workshop Sign In</h2>
+          <p class="auth-sub" id="tlr-auth-sub">Access your incoming garment orders and stitching pipeline.</p>
+        </div>
+
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="tlr-tab-login">Tailor Sign In</button>
+          <button type="button" class="auth-tab" id="tlr-tab-signup">Register Workshop</button>
+        </div>
+
+        <div class="auth-error" id="tlr-auth-error"></div>
+
+        <div id="tlr-signup-fields" class="signup-fields" style="display:none;">
+          <div class="field-row-2">
+            <div class="field-grp">
+              <label class="field-lbl" for="tlr-name">Master Tailor Name</label>
+              <input class="field-inp" id="tlr-name" type="text" placeholder="e.g. Aarav Verma" />
+            </div>
+            <div class="field-grp">
+              <label class="field-lbl" for="tlr-shop">Atelier / Shop Name</label>
+              <input class="field-inp" id="tlr-shop" type="text" placeholder="e.g. Verma Bespoke" />
+            </div>
+          </div>
+          <div class="field-row-2">
+            <div class="field-grp">
+              <label class="field-lbl" for="tlr-city">City</label>
+              <input class="field-inp" id="tlr-city" type="text" placeholder="e.g. Mumbai" />
+            </div>
+            <div class="field-grp">
+              <label class="field-lbl" for="tlr-phone">Phone / WhatsApp</label>
+              <input class="field-inp" id="tlr-phone" type="tel" placeholder="+91 98765 43210" />
+            </div>
+          </div>
+          <div class="field-grp">
+            <label class="field-lbl" for="tlr-category">Primary Specialty</label>
+            <select class="field-inp" id="tlr-category">
+              <option value="Shirts">Shirts &amp; Polos</option>
+              <option value="Outerwear">Outerwear &amp; Jackets</option>
+              <option value="Denim">Denim &amp; Trousers</option>
+              <option value="Couture">Dresses &amp; Couture Silk</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-grp">
+          <label class="field-lbl" for="tlr-email">Workshop Email</label>
+          <input class="field-inp" id="tlr-email" type="email" placeholder="tailor@atelier3d.com" required />
+        </div>
+
+        <div class="field-grp">
+          <label class="field-lbl" for="tlr-password">Password</label>
+          <div class="field-wrap">
+            <input class="field-inp" id="tlr-password" type="password" placeholder="Minimum 6 characters" required style="padding-right:36px;" />
+            <button type="button" class="eye-btn" id="tlr-toggle-pass" title="Toggle Password Visibility">
+              <svg class="svg-ico" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="auth-submit" id="tlr-auth-submit">Sign In to Tailor Workshop →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 2. TAILOR WORKSHOP DASHBOARD -->
+  <section class="dash-screen" id="tailor-dash-screen">
+    <header class="top-header">
+      <div class="brand-block">
+        <div class="brand-badge">
+          <svg class="svg-ico" style="color:#38bdf8;" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+          3D Fashion Tailor
+        </div>
+        <span class="mono muted-tag" id="hdr-shop-tag">/ Workshop</span>
+      </div>
+
+      <nav class="nav-tabs">
+        <button type="button" class="nav-btn active" data-tab="overview">Overview</button>
+        <button type="button" class="nav-btn" data-tab="orders">Order Queue (<span id="nav-order-count">0</span>)</button>
+        <button type="button" class="nav-btn" data-tab="pipeline">Production Board</button>
+        <button type="button" class="nav-btn" data-tab="history">Status History</button>
+        <button type="button" class="nav-btn" data-tab="profile">Workshop Profile</button>
+      </nav>
+
+      <div class="hdr-actions">
+        <button type="button" class="avail-pill open" id="btn-toggle-availability" title="Toggle workshop order availability">
+          ● Accepting Orders
+        </button>
+        <button type="button" class="hdr-btn" id="btn-refresh-orders">↻ Refresh</button>
+        <div class="user-pill">
+          <span class="user-avatar" id="hdr-tailor-avatar">AT</span>
+          <span id="hdr-tailor-name">Tailor</span>
+        </div>
+        <button type="button" class="hdr-btn" id="btn-tailor-signout">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="dash-scroll">
+      <div class="dash-container">
+        <!-- TAB 1: OVERVIEW -->
+        <section class="tab-view active" id="tab-overview">
+          <div class="hero-card">
+            <div>
+              <div class="mono kicker">WORKSHOP // TAILOR PRODUCTION CONSOLE</div>
+              <h1 class="hero-title" id="overview-title">Welcome, Master Tailor</h1>
+              <p class="hero-sub" id="overview-meta">Review customer 3D garment blueprints, confirm sizing cuts, and update real-time stitching stages.</p>
+            </div>
+            <div class="hero-controls">
+              <div class="scope-switch" title="Switch between orders assigned directly to your workshop or all studio dispatch orders">
+                <button type="button" class="scope-btn active" data-scope="all">All Studio Queue</button>
+                <button type="button" class="scope-btn" data-scope="assigned">Assigned to Me</button>
+              </div>
+              <button type="button" class="hdr-btn primary" id="btn-go-queue">Open Order Queue →</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Total Orders</span>
+              <strong class="kpi-val" id="kpi-total">0</strong>
+              <span class="kpi-sub">Active &amp; completed</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">New / Pending</span>
+              <strong class="kpi-val accent" id="kpi-pending">0</strong>
+              <span class="kpi-sub">Sent to Tailor</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">In Production</span>
+              <strong class="kpi-val warn" id="kpi-production">0</strong>
+              <span class="kpi-sub">Pattern &amp; Stitching</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">QC &amp; Dispatched</span>
+              <strong class="kpi-val ok" id="kpi-done">0</strong>
+              <span class="kpi-sub">Quality Check / Ready</span>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Latest Incoming Orders</h3>
+                <p>Most recent custom 3D garments awaiting pattern cutting or stitching updates</p>
+              </div>
+              <button type="button" class="hdr-btn" id="btn-overview-board">View Kanban Board →</button>
+            </div>
+            <div id="overview-recent-list" class="orders-stack"></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: ORDER QUEUE -->
+        <section class="tab-view" id="tab-orders">
+          <div class="panel-card">
+            <div class="toolbar-row">
+              <input type="text" class="search-inp" id="orders-search" placeholder="Search by Order #, garment, fabric, customer contact, or notes..." />
+              <div class="filter-pills" id="orders-stage-filters">
+                <button type="button" class="mini-chip active" data-stage="ALL">All</button>
+                <button type="button" class="mini-chip" data-stage="Sent to Tailor">Sent to Tailor</button>
+                <button type="button" class="mini-chip" data-stage="Accepted / Designing Acknowledged">Acknowledged</button>
+                <button type="button" class="mini-chip" data-stage="Pattern Cutting">Pattern Cutting</button>
+                <button type="button" class="mini-chip" data-stage="Stitching in Progress">Stitching</button>
+                <button type="button" class="mini-chip" data-stage="Quality Check">Quality Check</button>
+                <button type="button" class="mini-chip" data-stage="Ready / Dispatched">Dispatched</button>
+              </div>
+            </div>
+            <div id="orders-queue-list" class="orders-stack"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: PRODUCTION KANBAN BOARD -->
+        <section class="tab-view" id="tab-pipeline">
+          <div class="kanban-grid" id="kanban-board"></div>
+        </section>
+
+        <!-- TAB 4: DESIGNING STATUS & ACKNOWLEDGEMENT HISTORY -->
+        <section class="tab-view" id="tab-history">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Designing Status &amp; Acknowledgement History</h3>
+                <p>Chronological audit log of customer design dispatches, tailor acknowledgements, and stage transitions</p>
+              </div>
+            </div>
+            <div id="tailor-history-log" class="history-log"></div>
+          </div>
+        </section>
+
+        <!-- TAB 5: WORKSHOP PROFILE -->
+        <section class="tab-view" id="tab-profile">
+          <div class="profile-grid">
+            <form class="panel-card profile-form" id="tailor-profile-form">
+              <div class="panel-head">
+                <div>
+                  <h3>Workshop &amp; Directory Profile</h3>
+                  <p>Details shown to customers when selecting a tailor for their 3D garment</p>
+                </div>
+              </div>
+              <div class="field-row-2">
+                <div class="field-grp">
+                  <label class="field-lbl" for="prof-name">Tailor Name</label>
+                  <input class="field-inp" id="prof-name" type="text" required />
+                </div>
+                <div class="field-grp">
+                  <label class="field-lbl" for="prof-shop">Atelier / Shop Name</label>
+                  <input class="field-inp" id="prof-shop" type="text" required />
+                </div>
+              </div>
+              <div class="field-row-2">
+                <div class="field-grp">
+                  <label class="field-lbl" for="prof-city">City / Location</label>
+                  <input class="field-inp" id="prof-city" type="text" />
+                </div>
+                <div class="field-grp">
+                  <label class="field-lbl" for="prof-phone">Phone / WhatsApp</label>
+                  <input class="field-inp" id="prof-phone" type="text" />
+                </div>
+              </div>
+              <div class="field-row-3">
+                <div class="field-grp">
+                  <label class="field-lbl" for="prof-category">Primary Category</label>
+                  <select class="field-inp" id="prof-category">
+                    <option value="Shirts">Shirts</option>
+                    <option value="Outerwear">Outerwear</option>
+                    <option value="Denim">Denim</option>
+                    <option value="Couture">Couture</option>
+                  </select>
+                </div>
+                <div class="field-grp">
+                  <label class="field-lbl" for="prof-eta">Turnaround ETA</label>
+                  <input class="field-inp" id="prof-eta" type="text" placeholder="4 days" />
+                </div>
+                <div class="field-grp">
+                  <label class="field-lbl" for="prof-fee">Base Tailoring Fee (₹ INR)</label>
+                  <input class="field-inp" id="prof-fee" type="text" placeholder="₹999" />
+                </div>
+              </div>
+              <div class="field-grp">
+                <label class="field-lbl" for="prof-specialties">Specialties (comma-separated)</label>
+                <input class="field-inp" id="prof-specialties" type="text" placeholder="Polo Shirt, Oxford Shirt, Bespoke Fit" />
+              </div>
+              <div class="field-grp">
+                <label class="field-lbl" for="prof-bio">Atelier Bio</label>
+                <textarea class="field-inp" id="prof-bio" rows="3" placeholder="Describe your tailoring craft, seam finishes, and fabric expertise..."></textarea>
+              </div>
+              <div style="display:flex;justify-content:flex-end;gap:8px;">
+                <button type="submit" class="hdr-btn primary" id="btn-save-profile">Save Workshop Profile</button>
+              </div>
+            </form>
+
+            <div class="panel-card">
+              <h3>Workshop Quick Guide</h3>
+              <ul class="guide-list">
+                <li><strong>Inspect Specs:</strong> Every order includes the customer's 3D render, silhouette, fabric weave, hex color zones, and body measurements in cm.</li>
+                <li><strong>Update Stages:</strong> Advance orders through <em>Pattern Cutting → Stitching in Progress → Quality Check → Ready / Dispatched</em> to notify the customer.</li>
+                <li><strong>Add Tailor Notes:</strong> Leave fitting remarks, button hardware notes, or dispatch tracking IDs directly on any order card.</li>
+                <li><strong>Print Job Sheet:</strong> Export a printable workshop cutting &amp; measurement ticket for your cutting table.</li>
+              </ul>
+              <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+                <span class="mono" style="font-size:11px;color:var(--muted);">Customer CAD Studio</span>
+                <a href="/" class="hdr-btn" style="text-decoration:none;">Open User Studio ↗</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </section>
+
+  <div class="toast" id="tlr-toast"></div>
+  <script type="module" src="/src/tailor/tailorApp.js"></script>
+</body>
+</html>
