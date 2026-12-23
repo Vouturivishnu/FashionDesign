@@ -3,8 +3,9 @@ name: Load Test 3D Fashion
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
+    paths:
+      - 'load_tests/**'
+      - '.github/workflows/load-test-3d-fashion.yml'
   workflow_dispatch:
 
 jobs:
