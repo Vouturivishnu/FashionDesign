@@ -1,0 +1,19 @@
+name: MediaPipe Vision Bundle
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mediapipe-bundle-check.yml', 'web_frontend/public/mediapipe/**']
+  workflow_dispatch:
+
+jobs:
+  mediapipe-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify MediaPipe WASM and pose models
+        run: |
+          test -s web_frontend/public/mediapipe/models/pose_landmarker_lite.task
+          test -s web_frontend/public/mediapipe/models/selfie_multiclass_256x256.tflite
+          test -s web_frontend/public/mediapipe/wasm/vision_wasm_internal.wasm
+          echo "MediaPipe vision bundle verified."
