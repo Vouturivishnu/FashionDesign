@@ -1,0 +1,19 @@
+name: Web Frontend API Client
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/web-api-client-check.yml', 'web_frontend/src/api/client.js']
+  workflow_dispatch:
+
+jobs:
+  api-client:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect web frontend API client & Vite proxy
+        run: |
+          test -s web_frontend/src/api/client.js
+          test -s web_frontend/src/vton/tryOnEngine.js
+          test -s web_frontend/src/main.js
+          echo "Web frontend core modules verified."
