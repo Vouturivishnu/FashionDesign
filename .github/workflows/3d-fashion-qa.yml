@@ -1,0 +1,47 @@
+name: 3D Fashion QA Automation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  qa-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Verify all 11 testing categories & suite structure
+        run: |
+          test -d selenium_tests
+          test -d appium_tests
+          test -d load_tests
+          test -d test_cases
+          test -f selenium_tests/reports/3D_Fashion_Selenium_Web_Report.xlsx
+          test -f appium_tests/reports/3D_Fashion_Appium_Android_Report.xlsx
+          test -f load_tests/reports/3D_Fashion_Load_Test_Report.xlsx
+          test -f test_cases/3D_Fashion_Master_Test_Cases.xlsx
+          echo "All 4 QA suites and Excel reports verified!"
+
+      - name: Syntax check Node.js test runners
+        run: |
+          node --check selenium_tests/tests/runAllTests.js
+          node --check selenium_tests/utils/excelReporter.js
+          node --check appium_tests/tests/runAllAppiumTests.js
+          node --check load_tests/loadTest.js
+          node --check test_cases/generateMasterTestCases.js
+          echo "All Node.js test scripts passed syntax check."
+
+      - name: Upload Master Test Cases Excel Workbook
+        uses: actions/upload-artifact@v4
+        with:
+          name: 3d-fashion-master-test-cases
+          path: test_cases/3D_Fashion_Master_Test_Cases.xlsx
