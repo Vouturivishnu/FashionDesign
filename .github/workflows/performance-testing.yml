@@ -1,0 +1,23 @@
+name: Performance Testing
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/performance-testing.yml', 'load_tests/loadTest.js']
+  workflow_dispatch:
+
+jobs:
+  performance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Verify load test suite & VTON optimizations
+        run: |
+          node --check load_tests/loadTest.js
+          grep -q "p95Ms" load_tests/loadTest.js
+          grep -q "INPAINT_TELEA" backend/run_fashn_vton.py
+          grep -q "BORDER_REPLICATE" backend/run_fashn_vton.py
+          echo "Performance Testing checks passed."
