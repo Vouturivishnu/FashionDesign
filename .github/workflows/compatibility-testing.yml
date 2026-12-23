@@ -1,0 +1,22 @@
+name: Compatibility Testing
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/compatibility-testing.yml', 'web_frontend/vite.config.js', 'android_frontend/app.json']
+  workflow_dispatch:
+
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify cross-platform & responsive configs
+        run: |
+          grep -q 'name="viewport"' web_frontend/index.html
+          grep -q "apple-mobile-web-app-capable" web_frontend/index.html
+          grep -q "usesCleartextTraffic" android_frontend/app.json
+          grep -q "com.atelier.fashion3d" android_frontend/app.json
+          grep -q "/api/tryon" web_frontend/vite.config.js
+          grep -q "Access-Control-Allow-Origin" backend/router.php
+          echo "Compatibility Testing checks passed."
