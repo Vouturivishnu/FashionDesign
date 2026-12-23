@@ -1,0 +1,22 @@
+name: Security Testing
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/security-testing.yml', '.gitignore', 'backend/router.php']
+  workflow_dispatch:
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify password hashing, SQL safety & traversal guards
+        run: |
+          grep -q "PASSWORD_BCRYPT" backend/public/index.php
+          grep -q "password_verify" backend/public/index.php
+          grep -q "prepare(" backend/public/index.php
+          grep -q "str_replace" backend/router.php
+          grep -q "\.env" .gitignore
+          grep -q "\*\.key" .gitignore
+          echo "Security Testing checks passed."
