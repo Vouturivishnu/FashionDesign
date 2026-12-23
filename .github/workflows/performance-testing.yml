@@ -1,4 +1,4 @@
-name: Performance Testing
+name: Latency & Telea Optimization
 
 on:
   push:
