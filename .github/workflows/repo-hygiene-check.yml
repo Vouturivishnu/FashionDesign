@@ -1,0 +1,20 @@
+name: Repo Hygiene & Gitignore
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/repo-hygiene-check.yml', '.gitignore']
+  workflow_dispatch:
+
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm node_modules and build artifacts are ignored
+        run: |
+          grep -q "node_modules/" .gitignore
+          grep -q "dist/" .gitignore
+          grep -q "__pycache__/" .gitignore
+          grep -q "\.venv/" .gitignore
+          echo "Repository .gitignore hygiene verified."
