@@ -1,0 +1,22 @@
+name: Selenium Config & Reporter
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/selenium-reporter-check.yml', 'selenium_tests/utils/excelReporter.js']
+  workflow_dispatch:
+
+jobs:
+  reporter-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Syntax check Selenium reporter and runner
+        run: |
+          node --check selenium_tests/utils/excelReporter.js
+          node --check selenium_tests/config.js
+          node --check selenium_tests/tests/runAllTests.js
+          echo "Selenium reporter & runner checks passed."
