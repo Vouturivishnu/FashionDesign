@@ -1,0 +1,19 @@
+name: Showcase & Design Templates
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/showcase-assets-check.yml', 'web_frontend/public/trend_*']
+  workflow_dispatch:
+
+jobs:
+  showcase:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm showcase trend and concept images exist
+        run: |
+          test -s web_frontend/public/trend_1.png
+          test -s web_frontend/public/trend_2.png
+          test -s web_frontend/public/design.html
+          echo "Showcase & template assets verified."
