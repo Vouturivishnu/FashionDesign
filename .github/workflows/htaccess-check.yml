@@ -1,0 +1,17 @@
+name: Apache Htaccess Rules
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/htaccess-check.yml', 'backend/.htaccess']
+  workflow_dispatch:
+
+jobs:
+  htaccess:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm backend .htaccess routing file exists
+        run: |
+          test -s backend/.htaccess
+          echo "Backend .htaccess verified."
