@@ -1,0 +1,20 @@
+name: VTON Hidden Photos State
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/vton-hidden-json.yml', 'backend/vton_hidden_photos.json']
+  workflow_dispatch:
+
+jobs:
+  json-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validate vton_hidden_photos.json syntax
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('backend/vton_hidden_photos.json','utf8'));"
+          echo "vton_hidden_photos.json is valid JSON."
