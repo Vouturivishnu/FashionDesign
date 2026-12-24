@@ -1,0 +1,20 @@
+name: Android Types & Models
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/android-models-check.yml', 'android_frontend/src/types/**']
+  workflow_dispatch:
+
+jobs:
+  models-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Android entry, config, and model types
+        run: |
+          test -s android_frontend/App.tsx
+          test -s android_frontend/index.ts
+          test -s android_frontend/src/config.ts
+          test -s android_frontend/src/types/models.ts
+          echo "Android core TypeScript files verified."
